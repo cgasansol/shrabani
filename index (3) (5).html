@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Group D - Advanced CBT Mock Test</title>
+    <style>
+        /* ========================================================
+           MASTERCLASS SECURITY - CSS PROTECTION
+           ======================================================== */
+        * { 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            /* Disable Text Selection */
+            -webkit-user-select: none; 
+            -moz-user-select: none; 
+            -ms-user-select: none; 
+            user-select: none; 
+        }
+
+        /* Allow input fields to be selectable and typable */
+        input[type="text"], input[type="date"] {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        /* Prevent image drag and save (Mobile long press) */
+        img {
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+            pointer-events: none; /* Prevents long-press save menu */
+        }
+        
+        body { margin: 0; padding: 0; background-color: #ebf0f5; color: #333; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+        /* --- Global Header & Footer --- */
+        .top-header { background: linear-gradient(90deg, #1a1c20 0%, #2b3036 100%); color: white; padding: 10px 25px; display: flex; justify-content: space-between; align-items: center; height: 55px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); z-index: 2000; }
+        .top-header img { height: 38px; filter: drop-shadow(0px 2px 4px rgba(255,255,255,0.2)); transition: transform 0.3s; }
+        .top-header h2 { margin: 0; font-size: 19px; font-weight: 500; }
+        
+        .footer { background: linear-gradient(90deg, #1a1c20 0%, #2b3036 100%); color: #a0aab2; padding: 12px 25px; display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; z-index: 2000; letter-spacing: 0.5px; }
+        .footer span { color: #fff; font-weight: 600; letter-spacing: 0.8px; }
+
+        /* --- Main Content Wrapper --- */
+        #content-wrapper { flex: 1; position: relative; overflow: hidden; background: #eef2f5; display: flex; width: 100%; }
+        
+        /* --- Screens --- */
+        .screen-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #eef2f5; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; overflow-y: auto; padding: 20px; }
+        
+        /* ========================================================
+           MASTERCLASS LOGIN PAGE DESIGN (BLUE & WHITE THEME)
+           ======================================================== */
+        #login-screen {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); 
+            position: relative;
+            overflow: hidden;
+        }
+        #login-screen::before {
+            content: ''; position: absolute; top: -150px; left: -100px; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(52,152,219,0.15) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;
+        }
+        #login-screen::after {
+            content: ''; position: absolute; bottom: -100px; right: -50px; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(41,128,185,0.2) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;
+        }
+
+        .login-box { 
+            background: #ffffff; padding: 40px; border-radius: 16px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1) inset; 
+            width: 100%; max-width: 420px; text-align: left; position: relative; z-index: 10;
+        }
+        .login-header { border-bottom: 2px solid #e1e8ed; padding-bottom: 15px; margin-bottom: 25px; text-align: center; }
+        .login-header h2 { margin: 0; color: #1e3c72; font-size: 24px; font-weight: 800; }
+        .login-header p { margin: 5px 0 0 0; color: #7f8c8d; font-size: 13.5px; }
+        
+        .input-group { margin-bottom: 22px; position: relative; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.5px;}
+        .input-group input { 
+            width: 100%; padding: 14px 15px; border: 2px solid #eef0f3; border-radius: 8px; 
+            font-size: 15px; outline: none; transition: all 0.3s ease; background: #f8f9fa; font-weight: 500;
+        }
+        .input-group input:focus { 
+            border-color: #3498db; background: #ffffff; box-shadow: 0 0 0 4px rgba(52,152,219,0.15); 
+        }
+        .btn-start { 
+            width: 100%; padding: 15px; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+            color: white; border: none; font-size: 16px; font-weight: bold; border-radius: 8px; 
+            cursor: pointer; transition: all 0.3s ease; margin-top: 10px; box-shadow: 0 6px 15px rgba(30, 60, 114, 0.3); text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(30, 60, 114, 0.4); background: linear-gradient(135deg, #162c5b 0%, #1e3c72 100%); }
+
+        /* --- Instruction Screen --- */
+        .instruction-box { background: white; padding: 30px; border-radius: 12px; width: 100%; max-width: 800px; max-height: 90%; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .inst-content { flex: 1; overflow-y: auto; text-align: left; font-size: 15px; line-height: 1.6; padding-right: 15px; }
+        .inst-footer { padding-top: 20px; border-top: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; font-weight: bold; color: #d35400; font-size: 14px;}
+        .checkbox-group input { transform: scale(1.5); cursor: pointer; }
+
+        /* --- Main Layout --- */
+        #main-exam-layout { width: 100%; height: 100%; display: none; flex-direction: column; position: absolute; top:0; left:0; z-index: 500; }
+        
+        .exam-header { background-color: #1e3c72; color: white; padding: 10px 25px; font-size: 16px; font-weight: 600; box-shadow: 0 4px 6px rgba(0,0,0,0.05); z-index: 99; display: flex; justify-content: space-between; align-items: center; }
+        .exam-header-tools button { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); padding: 6px 12px; border-radius: 4px; font-weight: bold; cursor: pointer; color: #fff; margin-left: 10px; font-size: 13px; transition: 0.2s; }
+        .exam-header-tools button:hover { background: #fff; color: #1e3c72; }
+        
+        .main-container { display: flex; flex: 1; padding: 10px; gap: 10px; overflow: hidden; }
+        
+        .left-panel { flex: 3; background: #fff; display: flex; flex-direction: column; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; }
+        .right-panel { flex: 1; background: #fff; border-radius: 8px; display: flex; flex-direction: column; min-width: 280px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; }
+
+        /* --- Tabs --- */
+        .section-tabs { display: flex; background: #2c3e50; padding: 0; margin: 0; list-style: none; overflow-x: auto; white-space: nowrap; }
+        .section-tabs li { padding: 12px 20px; color: #bdc3c7; cursor: pointer; font-size: 14px; font-weight: bold; transition: 0.3s; }
+        .section-tabs li:hover { color: white; background: #34495e; }
+        .section-tabs li.active { color: white; background: #3498db; border-bottom: 3px solid #2ecc71; }
+
+        .question-info-bar { background: #f8f9fa; padding: 12px 20px; border-bottom: 1px solid #e9ecef; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; flex-wrap: wrap; gap: 10px; }
+        .marks-info { color: #2ecc71; } .negative-marks { color: #e74c3c; }
+
+        .question-body { padding: 25px; flex: 1; overflow-y: auto; font-size: 18px; line-height: 1.6; }
+        .animate-content { animation: slideFadeIn 0.3s ease-out forwards; }
+        @keyframes slideFadeIn { 0% { opacity: 0; transform: translateX(-10px); } 100% { opacity: 1; transform: translateX(0); } }
+
+        .question-text { font-weight: bold; margin-bottom: 25px; color: #2c3e50; }
+        .options-list { list-style-type: none; padding: 0; margin: 0; }
+        .options-list li { margin-bottom: 12px; }
+
+        .custom-radio { display: flex; align-items: center; position: relative; padding: 12px 15px 12px 45px; background: #fbfbfc; border: 2px solid #eef0f3; border-radius: 8px; cursor: pointer; transition: 0.2s; word-break: break-word; }
+        .custom-radio:hover { background: #f1f7fe; border-color: #3498db; }
+        .custom-radio input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; }
+        .checkmark { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); height: 20px; width: 20px; background-color: #fff; border: 2px solid #bdc3c7; border-radius: 50%; transition: 0.2s; }
+        .custom-radio:hover input ~ .checkmark { border-color: #3498db; }
+        .custom-radio input:checked ~ .checkmark { background-color: #3498db; border-color: #3498db; box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2); }
+        .checkmark:after { content: ""; position: absolute; display: none; top: 5px; left: 5px; width: 6px; height: 6px; border-radius: 50%; background: white; }
+        .custom-radio input:checked ~ .checkmark:after { display: block; }
+        .custom-radio.checked-style { background: #ebf5fb; border-color: #3498db; }
+
+        .action-footer { background: #f8f9fa; padding: 15px 25px; border-top: 1px solid #e9ecef; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        .btn { padding: 10px 20px; border: 1px solid #dcdde1; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; background: #fff; color: #2f3640; transition: 0.2s; white-space: nowrap; }
+        .btn:hover { background: #f1f2f6; transform: translateY(-1px); }
+        .btn-green { background: #2ecc71; color: white; border-color: #27ae60; }
+        .btn-green:hover { background: #27ae60; color: white;}
+
+        /* --- Right Panel (Candidate Profile) --- */
+        .candidate-profile { display: flex; padding: 15px; border-bottom: 1px solid #e9ecef; background: #fafbfc; cursor: pointer; transition: 0.2s;}
+        .candidate-profile:hover { background: #f1f7fe; }
+        .candidate-profile img { width: 60px; height: 60px; border-radius: 8px; border: 2px solid #3498db; box-shadow: 0 2px 8px rgba(52,152,219,0.2); padding:2px; background: white;}
+        .candidate-details { margin-left: 15px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+        .candidate-details strong { font-size: 16px; color: #1e3c72; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; font-weight: 800;}
+        .candidate-details span { font-size: 12px; color: #7f8c8d; margin-top: 4px; font-weight: 600;}
+
+        .timer-text { background: #fff; padding: 10px; text-align: center; font-weight: 700; font-size: 15px; border-bottom: 1px solid #e9ecef; color: #34495e; }
+        .timer-text span { color: #e74c3c; font-size: 18px; background: rgba(231, 76, 60, 0.1); padding: 2px 8px; border-radius: 4px; margin-left: 5px; }
+
+        .palette-legend { padding: 10px; font-size: 11px; border-bottom: 1px solid #e9ecef; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .legend-item { display: flex; align-items: center; font-weight: 500;}
+        .shape { min-width: 22px; height: 22px; display: inline-flex; justify-content: center; align-items: center; color: white; font-weight: bold; margin-right: 5px; border-radius: 4px; font-size: 11px; }
+        
+        .status-answered { background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; border: none !important; }
+        .status-not-answered { background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; border: none !important; }
+        .status-not-visited { background: #f1f2f6; color: #2f3640; border: 1px solid #dcdde1; }
+        .status-review { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: white; border: none !important;}
+
+        .palette-container { padding: 15px; flex: 1; overflow-y: auto; background: #f8f9fa; }
+        .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+        .palette-btn { width: 100%; height: 35px; cursor: pointer; font-weight: 600; font-size: 13px; border-radius: 4px; transition: 0.2s; border: 1px solid transparent;}
+        .palette-btn:hover { filter: brightness(1.1); transform: scale(1.05); }
+
+        .submit-section { padding: 15px; background: #fff; border-top: 1px solid #e9ecef; }
+        .submit-btn { width: 100%; padding: 12px; background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; border: none; font-weight: bold; cursor: pointer; border-radius: 6px; text-transform: uppercase;}
+
+        /* --- Modals & Overlays --- */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 3000; justify-content: center; align-items: center; padding: 20px;}
+        .modal-content { background: white; padding: 25px; border-radius: 12px; width: 100%; max-width: 600px; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 15px; }
+        .modal-header h3 { margin: 0; color: #2c3e50; font-size: 18px;}
+        .close-btn { background: #e74c3c; color: white; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-weight: bold;}
+
+        /* Virtual Calculator */
+        #calculator { display: none; position: absolute; top: 70px; right: 300px; width: 250px; background: #1e272e; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); z-index: 2500; overflow: hidden; border: 1px solid #485460;}
+        #calc-header { background: #0f1419; color: white; padding: 12px; text-align: center; cursor: grab; font-weight: bold; font-size: 14px; display: flex; justify-content: space-between; }
+        #calc-display { width: 100%; border: none; background: #d2dae2; padding: 15px; font-size: 22px; text-align: right; outline: none; font-weight: bold; color: #1e272e;}
+        .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #485460; padding: 1px; }
+        .calc-keys button { background: #ecf0f1; border: none; padding: 15px; font-size: 16px; cursor: pointer; font-weight: bold; transition: 0.2s; color: #1e272e;}
+        .calc-keys button:hover { background: #bdc3c7; }
+        .calc-keys .operator { background: #f39c12; color: white; }
+        .calc-keys .operator:hover { background: #e67e22; }
+        .calc-keys .equal { background: #2ecc71; color: white; grid-column: span 2; }
+
+        /* Result Screen */
+        .result-box { display: flex; flex-direction: column; align-items: center; background: white; width: 100%; max-width: 600px; padding: 35px; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); border: 1px solid #ddd; }
+        .pie-chart { width: 160px; height: 160px; border-radius: 50%; margin: 25px 0; background: conic-gradient(#2ecc71 0% 0%, #e74c3c 0% 0%, #bdc3c7 0% 100%); box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: 1s;}
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; margin-bottom: 25px; text-align: left;}
+        .stat-item { padding: 15px; border-radius: 8px; background: #f8f9fa; border-left: 4px solid #333; font-weight: bold;}
+        
+        /* Review Mode Stylings */
+        .correct-opt { background: #ebfaeb !important; border-color: #2ecc71 !important; }
+        .correct-opt .checkmark { background-color: #2ecc71 !important; border-color: #2ecc71 !important; }
+        .correct-opt .checkmark:after { display: block; }
+        .wrong-opt { background: #fdeded !important; border-color: #e74c3c !important; }
+        .wrong-opt .checkmark { background-color: #e74c3c !important; border-color: #e74c3c !important; }
+        .wrong-opt .checkmark:after { display: block; }
+
+        /* ================= MOBILE RESPONSIVE (Android & iOS) ================= */
+        @media (max-width: 768px) {
+            .top-header { padding: 10px 15px; }
+            .top-header h2 { font-size: 14px; }
+            .top-header img { height: 26px; }
+            
+            .login-box { padding: 30px 25px; }
+            .login-header h2 { font-size: 20px; }
+            
+            .footer { flex-direction: column; text-align: center; gap: 6px; font-size: 11px; padding: 10px; }
+            
+            .exam-header { flex-direction: column; text-align: center; gap: 10px; padding: 10px; }
+            .exam-header-tools { display: flex; justify-content: center; gap: 10px; width: 100%; }
+            .exam-header-tools button { margin: 0; padding: 8px 15px; flex: 1; justify-content: center; }
+            
+            .main-container { flex-direction: column; overflow-y: auto; padding: 5px; }
+            .left-panel { flex: none; height: auto; min-height: unset; overflow: visible; margin-bottom: 10px; }
+            .right-panel { flex: none; width: 100%; min-width: unset; height: auto; overflow: visible; }
+            
+            .question-body { padding: 15px; font-size: 16px; overflow: visible; }
+            .question-text { margin-bottom: 15px; }
+            
+            .action-footer { flex-direction: column; gap: 10px; padding: 15px; }
+            .action-footer div { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+            .action-footer .btn { width: 100%; margin: 0 !important; padding: 12px; }
+            
+            .palette-container { max-height: 250px; }
+            
+            .inst-footer { flex-direction: column; gap: 15px; align-items: stretch; }
+            #btn-begin { padding: 12px; }
+            
+            .stat-grid { grid-template-columns: 1fr; gap: 10px; }
+            .result-box { padding: 20px; }
+            
+            #calculator { top: 50%; left: 50%; transform: translate(-50%, -50%); right: auto; width: 280px; position: fixed; z-index: 4000; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Global Header -->
+<div class="top-header" id="top-header">
+    <h2>Tata Consultancy Services - iON</h2>
+    <img src="https://cgasansol.github.io/fifa/tata.png" alt="TCS Logo">
+</div>
+
+<!-- Main Content Wrapper -->
+<div id="content-wrapper">
+
+    <!-- 1. MASTERCLASS LOGIN SCREEN -->
+    <div id="login-screen" class="screen-overlay">
+        <div class="login-box">
+            <div class="login-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Tata_logo.svg/960px-Tata_logo.svg.png" alt="Tata Logo" style="background: transparent; border: none; box-shadow: none; padding: 0; height: 50px; margin-bottom: 15px;">
+                
+                <h2>CBT Examination Portal</h2>
+                <p>Secure Candidate Authentication</p>
+            </div>
+            <div class="input-group">
+                <label>Candidate Full Name</label>
+                <input type="text" id="cand-name" required>
+            </div>
+            <div class="input-group">
+                <label>Date of Birth</label>
+                <input type="date" id="cand-dob" required>
+            </div>
+            <button class="btn-start" onclick="processLogin()">Secure Login</button>
+        </div>
+    </div>
+
+    <!-- 2. INSTRUCTION SCREEN -->
+    <div id="instruction-screen" class="screen-overlay" style="display:none;">
+        <div class="instruction-box">
+            <div class="modal-header">
+                <h3>General Instructions</h3>
+                <img src="https://cgasansol.github.io/fifa/tata.png" alt="TCS Logo" style="height:25px; background:#f8f9fa; padding:2px 5px; border-radius:3px; border: 1px solid #ddd;">
+            </div>
+            <div class="inst-content">
+                <p>Please read the following instructions carefully:</p>
+                <ol>
+                    <li>Total duration of examination is <b>90 minutes</b>.</li>
+                    <li>The clock will be set at the server. The countdown timer in the top right corner will display the remaining time available for you to complete the examination.</li>
+                    <li>The Question Palette displayed on the right side of screen will show the status of each question using one of the following symbols:
+                        <ul style="list-style:none; padding-left: 0; margin-top:10px;">
+                            <li style="margin-bottom: 5px;"><span class="shape status-not-visited"></span> You have not visited the question yet.</li>
+                            <li style="margin-bottom: 5px;"><span class="shape status-not-answered"></span> You have not answered the question.</li>
+                            <li style="margin-bottom: 5px;"><span class="shape status-answered"></span> You have answered the question.</li>
+                            <li style="margin-bottom: 5px;"><span class="shape status-review"></span> You have marked the question for review.</li>
+                        </ul>
+                    </li>
+                    <li><b>Master Class Anti-Cheating System Enabled:</b> Copy, Paste, Dragging, Right-Click, and standard Developer Keyboard Shortcuts are completely disabled.</li>
+                    <li>Do not switch tabs or minimize the browser. Doing so will issue a warning. 3 warnings will result in auto-submission of your exam.</li>
+                    <li>There is a negative marking of <b>0.33</b> for each wrong answer.</li>
+                </ol>
+            </div>
+            <div class="inst-footer">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="read-inst" onchange="toggleStartBtn()">
+                    <label for="read-inst">I have read and understood the instructions.</label>
+                </div>
+                <button class="btn btn-green" id="btn-begin" style="opacity: 0.5; cursor: not-allowed;" disabled onclick="startExam()">I am ready to begin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MAIN EXAM LAYOUT -->
+    <div id="main-exam-layout">
+        <div class="exam-header" id="exam-header">
+            <div>Railway Group D - Mock Test (CBT)</div>
+            <div class="exam-header-tools">
+                <button onclick="toggleCalculator()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h8zM4 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H4z"/>
+                      <path d="M4 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-2zm0 4a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm0 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-4z"/>
+                    </svg>
+                    Calculator
+                </button>
+            </div>
+        </div>
+
+        <div class="main-container" id="test-container">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <ul class="section-tabs" id="section-tabs">
+                    <li class="active" onclick="changeSection(0)">General Science</li>
+                    <li onclick="changeSection(1)">Mathematics</li>
+                    <li onclick="changeSection(2)">Reasoning</li>
+                    <li onclick="changeSection(3)">General Awareness</li>
+                </ul>
+                
+                <div class="question-info-bar">
+                    <span>Question No. <span id="q-no" style="font-size:17px; color:#3498db;">1</span></span>
+                    <span>View in: 
+                        <select id="lang-select" onchange="changeLanguage()" style="padding:4px 8px; border-radius:4px; border: 1px solid #bdc3c7; cursor:pointer; font-weight: bold; background: #fff;">
+                            <option value="bn">Bengali</option>
+                            <option value="en">English</option>
+                            <option value="hi">Hindi (हिंदी)</option>
+                        </select> 
+                        &nbsp;|&nbsp; Marks: <span class="marks-info">+1</span> &nbsp;|&nbsp; <span class="negative-marks">-0.33</span>
+                    </span>
+                </div>
+                
+                <div class="question-body">
+                    <div id="animation-wrapper" class="animate-content">
+                        <div id="question-text" class="question-text"></div>
+                        <ul class="options-list" id="options-area"></ul>
+                    </div>
+                </div>
+                
+                <div class="action-footer" id="test-actions">
+                    <div>
+                        <button class="btn" onclick="markForReview()">Mark for Review & Next</button>
+                        <button class="btn" onclick="clearResponse()">Clear Response</button>
+                    </div>
+                    <div>
+                        <button class="btn btn-green" onclick="saveAndNext()">Save & Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <div class="candidate-profile" onclick="showProfile()">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Candidate">
+                    <div class="candidate-details">
+                        <strong id="display-name">Candidate Name</strong>
+                        <span>Railway Group D</span>
+                    </div>
+                </div>
+                
+                <div class="timer-text">
+                    Time Left : <span id="timer">90:00</span>
+                </div>
+
+                <div class="palette-legend">
+                    <div class="legend-item"><span class="shape status-answered" id="cnt-ans">0</span> Answered</div>
+                    <div class="legend-item"><span class="shape status-not-answered" id="cnt-not-ans">0</span> Not Answered</div>
+                    <div class="legend-item"><span class="shape status-not-visited" id="cnt-not-vis">0</span> Not Visited</div>
+                    <div class="legend-item"><span class="shape status-review" id="cnt-rev">0</span> Marked Review</div>
+                </div>
+
+                <div class="palette-container">
+                    <h4 id="palette-sec-title" style="margin-top:0; color: #2c3e50;">Section: General Science</h4>
+                    <div class="palette-grid" id="palette-grid"></div>
+                </div>
+
+                <div class="submit-section" id="submit-section">
+                    <button class="submit-btn" onclick="confirmSubmit()">Submit Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Result / Analytics Screen -->
+    <div id="result-screen" class="screen-overlay" style="display:none; z-index: 600;">
+        <div class="result-box">
+            <h1 style="color: #1e3c72; margin:0 0 10px 0;">Test Analytics</h1>
+            <p style="color:#7f8c8d; margin-top:0; font-weight: 500;">Detailed performance report</p>
+            
+            <div class="pie-chart" id="result-pie"></div>
+            
+            <div class="stat-grid">
+                <div class="stat-item" style="border-color:#2ecc71;">
+                    Total Correct: <span id="res-correct" style="color:#2ecc71; float:right; font-size:20px;">0</span>
+                </div>
+                <div class="stat-item" style="border-color:#e74c3c;">
+                    Total Incorrect: <span id="res-incorrect" style="color:#e74c3c; float:right; font-size:20px;">0</span>
+                </div>
+                <div class="stat-item" style="border-color:#bdc3c7;">
+                    Unattempted: <span id="res-unattempted" style="color:#7f8c8d; float:right; font-size:20px;">0</span>
+                </div>
+                <div class="stat-item" style="border-color:#1e3c72;">
+                    Final Score: <span id="res-score" style="color:#1e3c72; float:right; font-size:20px;">0.00</span>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap:10px; width: 100%; flex-wrap: wrap;">
+                <button class="btn" onclick="startReviewMode()" style="background: #1e3c72; color: white; border:none; padding: 14px 25px; flex:1; font-weight:bold;">Review Answers</button>
+                <button class="btn" onclick="location.reload()" style="background: #2ecc71; color: white; border:none; padding: 14px 25px; flex:1; font-weight:bold;">Logout / Exit</button>
+            </div>
+        </div>
+    </div>
+
+</div> <!-- End of Content Wrapper -->
+
+<!-- Global Footer -->
+<div class="footer" id="exam-footer">
+    <div>Created and Designed by: &nbsp;<span>GOURAB LAYAK</span> &nbsp;|&nbsp; <span>Nexus Infotech Pvt. Ltd.</span></div>
+    <div>Powered by: &nbsp;<span>Tata Consultancy Services</span></div>
+</div>
+
+
+<!-- --- ALL OVERLAYS & MODALS --- -->
+
+<!-- Candidate Profile Modal -->
+<div class="modal-overlay" id="profile-modal">
+    <div class="modal-content" style="max-width: 400px; text-align:center;">
+        <div class="modal-header">
+            <h3>Candidate Profile</h3>
+            <button class="close-btn" onclick="document.getElementById('profile-modal').style.display='none'">Close</button>
+        </div>
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Candidate" style="width:100px; border-radius:50%; margin-bottom:15px; border: 3px solid #3498db; padding: 3px;">
+        <h2 id="prof-name" style="margin:5px 0; color:#1e3c72;">Name</h2>
+        <p><strong>DOB:</strong> <span id="prof-dob"></span></p>
+        <p><strong>Roll No:</strong> TCS-RRB-987654</p>
+        <p><strong>Exam:</strong> Railway Group D Mock</p>
+    </div>
+</div>
+
+<!-- Virtual Calculator -->
+<div id="calculator">
+    <div id="calc-header">
+        <span>TCS Calculator</span>
+        <span style="color:#e74c3c; cursor:pointer;" onclick="toggleCalculator()">✖</span>
+    </div>
+    <input type="text" id="calc-display" disabled value="">
+    <div class="calc-keys">
+        <button onclick="calcPress('7')">7</button>
+        <button onclick="calcPress('8')">8</button>
+        <button onclick="calcPress('9')">9</button>
+        <button class="operator" onclick="calcPress('/')">÷</button>
+        
+        <button onclick="calcPress('4')">4</button>
+        <button onclick="calcPress('5')">5</button>
+        <button onclick="calcPress('6')">6</button>
+        <button class="operator" onclick="calcPress('*')">×</button>
+        
+        <button onclick="calcPress('1')">1</button>
+        <button onclick="calcPress('2')">2</button>
+        <button onclick="calcPress('3')">3</button>
+        <button class="operator" onclick="calcPress('-')">-</button>
+        
+        <button onclick="calcPress('C')">C</button>
+        <button onclick="calcPress('0')">0</button>
+        <button onclick="calcPress('.')">.</button>
+        <button class="operator" onclick="calcPress('+')">+</button>
+        
+        <button class="equal" onclick="calcPress('=')">=</button>
+        <button class="operator" onclick="calcPress('DEL')" style="grid-column: span 2;">DEL</button>
+    </div>
+</div>
+
+
+<script>
+    /* ========================================================
+       MASTERCLASS SECURITY - JAVASCRIPT PROTECTION
+       ======================================================== */
+    // 1. Disable Right Click (Context Menu)
+    document.addEventListener('contextmenu', event => event.preventDefault());
+
+    // 2. Disable Copy, Cut, Paste
+    document.addEventListener('copy', event => event.preventDefault());
+    document.addEventListener('cut', event => event.preventDefault());
+    document.addEventListener('paste', event => event.preventDefault());
+
+    // 3. Disable Dragging (Text and Images)
+    document.addEventListener('dragstart', event => event.preventDefault());
+    document.addEventListener('drop', event => event.preventDefault());
+
+    // 4. Disable standard Keyboard Shortcuts (F12, Ctrl+S, Ctrl+P, Ctrl+C, Inspect, etc.)
+    document.addEventListener('keydown', function(e) {
+        // F12 (Inspect)
+        if (e.key === 'F12' || e.keyCode === 123) {
+            e.preventDefault(); return false;
+        }
+        // Ctrl/Cmd + Shift + I/J/C (Developer Tools)
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c' || e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+            e.preventDefault(); return false;
+        }
+        // Ctrl/Cmd + U (View Source)
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) {
+            e.preventDefault(); return false;
+        }
+        // Ctrl/Cmd + S, P, C, V, X, A (Save, Print, Copy, Paste, Cut, Select All)
+        if ((e.ctrlKey || e.metaKey) && (['s','p','c','v','x','a'].includes(e.key.toLowerCase()))) {
+            e.preventDefault(); return false;
+        }
+    });
+
+
+    // --- GOOGLE TRANSLATE API CACHE ---
+    const translationCache = {};
+
+    async function translateText(text, targetLang) {
+        if (targetLang === 'bn') return text; 
+        let cacheKey = `${targetLang}_${text}`;
+        
+        if (translationCache[cacheKey]) return translationCache[cacheKey];
+        
+        try {
+            const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=bn&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`);
+            const data = await res.json();
+            
+            let translatedStr = data[0].map(item => item[0]).join('');
+            translationCache[cacheKey] = translatedStr; 
+            return translatedStr;
+        } catch(e) {
+            console.error("Translation error", e);
+            return text; 
+        }
+    }
+
+    // --- QUESTION POOL (100 Questions) ---
+    const questionPool = [
+        { q: "১. ভিটামিন সি এর রাসায়নিক নাম কী?", options: ["অ্যাসকরবিক অ্যাসিড", "রেটিনল", "ক্যালসিফেরল", "টোকোফেরল"], answer: 0 },
+        { q: "২. বলের SI একক কী?", options: ["জুল", "পাস্কাল", "নিউটন", "ওয়াট"], answer: 2 },
+        { q: "৩. রক্তের pH মান কত?", options: ["৬.৪", "৭.৪", "৮.৪", "৫.৪"], answer: 1 },
+        { q: "৪. সবচেয়ে হালকা গ্যাস কোনটি?", options: ["হিলিয়াম", "অক্সিজেন", "নাইট্রোজেন", "হাইড্রোজেন"], answer: 3 },
+        { q: "५. ভারতের প্রথম গভর্নর জেনারেল কে ছিলেন?", options: ["লর্ড ক্লাইভ", "লর্ড ডালহৌসি", "লর্ড উইলিয়াম বেন্টিঙ্ক", "লর্ড ক্যানিং"], answer: 2 },
+        { q: "৬. মানুষের শরীরে মোট হাড়ের সংখ্যা কত?", options: ["২০৬", "২০৮", "২১০", "২১২"], answer: 0 },
+        { q: "৭. কোন গ্রহকে 'লাল গ্রহ' বলা হয়?", options: ["শুক্র", "মঙ্গল", "বৃহস্পতি", "শনি"], answer: 1 },
+        { q: "৮. ভারতের দীর্ঘতম নদী কোনটি?", options: ["ব্রহ্মপুত্র", "গঙ্গা", "যমুনা", "গোদাবরী"], answer: 1 },
+        { q: "৯. বৈদ্যুতিক বাল্বের ফিলামেন্ট কী দিয়ে তৈরি হয়?", options: ["তামা", "লোহা", "টাংস্টেন", "অ্যালুমিনিয়াম"], answer: 2 },
+        { q: "১০. কোষের শক্তিকেন্দ্র কাকে বলা হয়?", options: ["রাইবোজোম", "লাইসোজোম", "মাইটোকন্ড্রিয়া", "নিউক্লিয়াস"], answer: 2 },
+        { q: "১১. 'গীতাঞ্জলি' রচয়িতা কে?", options: ["বঙ্কিমচন্দ্র চট্টোপাধ্যায়", "রবীন্দ্রনাথ ঠাকুর", "শরৎচন্দ্র চট্টোপাধ্যায়", "কাজী নজরুল ইসলাম"], answer: 1 },
+        { q: "১২. ভারতের সংবিধানে মৌলিক অধিকার কোন দেশ থেকে নেওয়া হয়েছে?", options: ["ব্রিটেন", "রাশিয়া", "মার্কিন যুক্তরাষ্ট্র", "কানাডা"], answer: 2 },
+        { q: "১৩. শব্দের বেগ সবচেয়ে বেশি কোথায়?", options: ["কঠিন পদার্থে", "তরল পদার্থে", "গ্যাসীয় পদার্থে", "শূন্যস্থানে"], answer: 0 },
+        { q: "১৪. জলের রাসায়নিক সংকেত কী?", options: ["CO2", "H2O", "O2", "NaCl"], answer: 1 },
+        { q: "১৫. বিশ্ব পরিবেশ দিবস কবে পালিত হয়?", options: ["৫ জুন", "৫ মে", "১০ জুলাই", "২ অক্টোবর"], answer: 0 },
+        { q: "১৬. পানিপথের প্রথম যুদ্ধ কত সালে হয়েছিল?", options: ["১৫২৬", "১৫৫৬", "১৭৬১", "১৭৫৭"], answer: 0 },
+        { q: "১৭. রিজার্ভ ব্যাঙ্ক অফ ইন্ডিয়া (RBI) কবে প্রতিষ্ঠিত হয়?", options: ["১৯৩৫", "১৯৪৭", "১৯৫০", "১৯৫৫"], answer: 0 },
+        { q: "১৮. মানবদেহের সবচেয়ে বড় গ্রন্থি কোনটি?", options: ["অগ্ন্যাশয়", "যকৃৎ (Liver)", "থাইরয়েড", "পিটুইটারি"], answer: 1 },
+        { q: "১৯. লাফিং গ্যাস এর রাসায়নিক নাম কী?", options: ["নাইট্রাস অক্সাইড", "নাইট্রিক অক্সাইড", "সালফার ডাই অক্সাইড", "কার্বন মনোক্সাইড"], answer: 0 },
+        { q: "২০. ভূমিকম্প মাপার যন্ত্রের নাম কী?", options: ["ব্যারোমিটার", "সিসমোগ্রাফ", "থার্মোমিটার", "ল্যাক্টোমিটার"], answer: 1 },
+        { q: "২১. ভারতের জাতীয় পাখি কী?", options: ["ময়ূর", "ঈগল", "পায়রা", "কাক"], answer: 0 },
+        { q: "২২. সূর্যের প্রধান উপাদান কী?", options: ["অক্সিজেন", "কার্বন", "হাইড্রোজেন ও হিলিয়াম", "লোহা"], answer: 2 },
+        { q: "২৩. ভিটামিন এ এর অভাবে কোন রোগ হয়?", options: ["স্কার্ভি", "রিকেট", "রাতকানা", "বেরিবেরি"], answer: 2 },
+        { q: "২৪. কোন তাপমাত্রায় সেলসিয়াস ও ফারেনহাইট স্কেল সমান পাঠ দেয়?", options: ["-40°", "40°", "0°", "100°"], answer: 0 },
+        { q: "২৫. ভারতের মহাকাশ গবেষণা সংস্থা ISRO এর সদর দপ্তর কোথায়?", options: ["দিল্লি", "মুম্বাই", "বেঙ্গালুরু", "হায়দ্রাবাদ"], answer: 2 },
+        { q: "২৬. পেনিসিলিন কে আবিষ্কার করেন?", options: ["আলেকজান্ডার ফ্লেমিং", "মাদাম কুরি", "টমাস এডিসন", "আলবার্ট আইনস্টাইন"], answer: 0 },
+        { q: "২৭. আধুনিক পর্যায় সারণির জনক কে?", options: ["মেন্ডেলিফ", "মোজলে", "ডাল্টন", "বোর"], answer: 1 },
+        { q: "২৮. হীরা কিসের রূপভেদ?", options: ["সিলিকন", "কার্বন", "সালফার", "গ্রাফাইট"], answer: 1 },
+        { q: "২৯. পশ্চিমবঙ্গের বর্তমান জেলার সংখ্যা কত?", options: ["২০", "২৩", "২৫", "২৮"], answer: 1 },
+        { q: "৩০. 'ইনকিলাব জিন্দাবাদ' স্লোগানটি কে দিয়েছিলেন?", options: ["মহাত্মা গান্ধী", "নেতাজি সুভাষচন্দ্র বসু", "ভগত সিং", "বাল গঙ্গাধর তিলক"], answer: 2 },
+        { q: "৩১. পৃথিবীর ছাদ কাকে বলা হয়?", options: ["পামির গ্রন্থি", "তীব্বত মালভূমি", "হিমালয়", "আন্দিজ"], answer: 0 },
+        { q: "৩২. মানবদেহের ক্রোমোজোম সংখ্যা কত?", options: ["২২ জোড়া", "২৩ জোড়া", "২৪ জোড়া", "৪৬ জোড়া"], answer: 1 },
+        { q: "৩৩. সাধারণ লবণের রাসায়নিক নাম কী?", options: ["সোডিয়াম কার্বোনেট", "সোডিয়াম ক্লোরাইড", "পটাসিয়াম ক্লোরাইড", "ক্যালসিয়াম কার্বোনেট"], answer: 1 },
+        { q: "৩৪. ভারতীয় সংবিধানের জনক কাকে বলা হয়?", options: ["বি. আর. আম্বেদকর", "জওহরলাল নেহরু", "রাজেন্দ্র প্রসাদ", "সর্দার বল্লভভাই প্যাটেল"], answer: 0 },
+        { q: "৩৫. ওজোন স্তরের প্রধান কাজ কী?", options: ["বৃষ্টিপাত ঘটানো", "অতিবেগুনি রশ্মি শোষণ", "অক্সিজেন তৈরি", "কার্বন ডাই অক্সাইড শোষণ"], answer: 1 },
+        { q: "৩৬. বক্সারের যুদ্ধ কত সালে হয়?", options: ["১৭৫৭", "১৭৬৪", "১৭৬৫", "১৭৬১"], answer: 1 },
+        { q: "৩৭. লোকসভার সদস্যদের মেয়াদ কত বছর?", options: ["৪ বছর", "৫ বছর", "৬ বছর", "নির্দিষ্ট নয়"], answer: 1 },
+        { q: "৩৮. সবচেয়ে ভারী ধাতু কোনটি?", options: ["লোহা", "সোনা", "অসমিয়াম", "পারদ"], answer: 2 },
+        { q: "৩৯. শব্দের তীব্রতা মাপার একক কী?", options: ["হার্জ", "ডেসিবল", "ওয়াট", "জুল"], answer: 1 },
+        { q: "৪০. ভারতের প্রথম কৃত্রিম উপগ্রহের নাম কী?", options: ["আর্যভট্ট", "ভাস্কর", "রোহিণী", "অ্যাপোলো"], answer: 0 },
+        { q: "৪১. দুধের শুদ্ধতা মাপা হয় কোন যন্ত্রের সাহায্যে?", options: ["হাইড্রোমিটার", "ল্যাক্টোমিটার", "ব্যারোমিটার", "স্পিডোমিটার"], answer: 1 },
+        { q: "৪২. ক্লোরোফিলে কোন ধাতু উপস্থিত থাকে?", options: ["লোহা", "দস্তা", "ম্যাগনেসিয়াম", "তামা"], answer: 2 },
+        { q: "৪৩. কোন নদীর তীরে তাজমহল অবস্থিত?", options: ["গঙ্গা", "যমুনা", "ব্রহ্মপুত্র", "নর্মদা"], answer: 1 },
+        { q: "৪৪. ভারতের জাতীয় সংগীত 'জন গণ মন' গাইতে কত সময় লাগে?", options: ["৫০ সেকেন্ড", "৫২ সেকেন্ড", "৫৪ সেকেন্ড", "৬০ সেকেন্ড"], answer: 1 },
+        { q: "৪५. সিপাহী বিদ্রোহ কবে শুরু হয়?", options: ["১৮৫৩", "১৮৫৭", "১৮৮৫", "১৯০৫"], answer: 1 },
+        { q: "৪৬. প্রথম ভারতীয় নোবেল জয়ী কে?", options: ["সি. ভি. রমন", "অমর্ত্য সেন", "রবীন্দ্রনাথ ঠাকুর", "মাদার টেরেসা"], answer: 2 },
+        { q: "৪৭. কম্পিউটারের মস্তিষ্ক কাকে বলে?", options: ["মনিটর", "কীবোর্ড", "CPU", "মাউস"], answer: 2 },
+        { q: "৪৮. ইলেকট্রন কে আবিষ্কার করেন?", options: ["জে. জে. থমসন", "রাদারফোর্ড", "চ্যাডউইক", "নীলস বোর"], answer: 0 },
+        { q: "৪৯. সৌরজগতের সবচেয়ে বড় গ্রহ কোনটি?", options: ["পৃথিবী", "বৃহস্পতি", "শনি", "ইউরেনাস"], answer: 1 },
+        { q: "৫০. ভারতের সিলিকন ভ্যালি কাকে বলা হয়?", options: ["হায়দ্রাবাদ", "পুনে", "বেঙ্গালুরু", "চেন্নাই"], answer: 2 },
+        { q: "৫১. বায়ুমণ্ডলে কোন গ্যাসের পরিমাণ সবচেয়ে বেশি?", options: ["অক্সিজেন", "কার্বন ডাই অক্সাইড", "নাইট্রোজেন", "আর্গন"], answer: 2 },
+        { q: "৫২. ভারতের জাতীয় খেলা কোনটি?", options: ["ক্রিকেট", "ফুটবল", "হকি", "কবাডি"], answer: 2 },
+        { q: "৫३. প্রথম ভারতীয় মহিলা মহাকাশচারী কে?", options: ["সুনীতা উইলিয়ামস", "কল্পনা চাওলা", "রাকেশ শর্মা", "বচেন্দ্রী পাল"], answer: 1 },
+        { q: "৫৪. কোন ভিটামিন জলে দ্রবণীয়?", options: ["ভিটামিন A", "ভিটামিন D", "ভিটামিন C", "ভিটামিন K"], answer: 2 },
+        { q: "৫৫. 'ডিসকভারি অফ ইন্ডিয়া' বইটি কার লেখা?", options: ["মহাত্মা গান্ধী", "জওহরলাল নেহরু", "সুভাষচন্দ্র বসু", "বি. আর. আম্বেদকর"], answer: 1 },
+        { q: "৫৬. কার্গিল যুদ্ধ কত সালে হয়েছিল?", options: ["১৯৬৫", "১৯৭১", "১৯৯৯", "২০০১"], answer: 2 },
+        { q: "৫৭. রাজ্যসভার সভাপতি কে?", options: ["রাষ্ট্রপতি", "প্রধানমন্ত্রী", "উপ-রাষ্ট্রপতি", "স্পিকার"], answer: 2 },
+        { q: "৫৮. ম্যালেরিয়া রোগের বাহক কে?", options: ["স্ত্রী অ্যানোফিলিস মশা", "কিউলেক্স মশা", "এডিস মশা", "মাছি"], answer: 0 },
+        { q: "৫৯. এল.পি.জি (LPG) গ্যাস সিলিন্ডারে প্রধানত কী থাকে?", options: ["মিথেন", "বিউটেন ও প্রোপেন", "ইথেন", "হাইড্রোজেন"], answer: 1 },
+        { q: "৬০. অলিম্পিক গেমসের প্রতীকে কয়টি বৃত্ত থাকে?", options: ["৪টি", "৫টি", "৬টি", "৭টি"], answer: 1 },
+        { q: "৬১. গৌতম বুদ্ধ কোথায় নির্বাণ লাভ করেন?", options: ["লুম্বিনী", "সারনাথ", "বোধগয়া", "কুশীনগর"], answer: 2 },
+        { q: "৬২. কোন শিলাকে 'প্রাথমিক শিলা' বলা হয়?", options: ["আগ্নেয় শিলা", "পাললিক শিলা", "রূপান্তরিত শিলা", "কোনোটিই নয়"], answer: 0 },
+        { q: "৬৩. ভারতের সর্বোচ্চ অসামরিক সম্মান কোনটি?", options: ["পদ্মবিভূষণ", "ভারত রত্ন", "পরমবীর চক্র", "অশোক চক্র"], answer: 1 },
+        { q: "৬৪. 'আয়রন ম্যান অফ ইন্ডিয়া' কাকে বলা হয়?", options: ["ভগত সিং", "সর্দার বল্লভভাই প্যাটেল", "लाल বাহাদুর শাস্ত্রী", "লালা লাজপত রায়"], answer: 1 },
+        { q: "৬৫. রক্তের কোন গ্রুপকে 'সর্বজনীন দাতা' বলা হয়?", options: ["A", "B", "AB", "O"], answer: 3 },
+        { q: "৬৬. মানবদেহের স্বাভাবিক রক্তচাপ কত?", options: ["১২০/৮০ mmHg", "১৪০/৯০ mmHg", "১০০/৭০ mmHg", "১৩০/৮০ mmHg"], answer: 0 },
+        { q: "৬৭. গান্ধীজী কবে ডান্ডি অভিযান শুরু করেন?", options: ["১৯২০", "১৯২২", "১৯৩০", "১৯৪২"], answer: 2 },
+        { q: "৬৮. বৈদ্যুতিক প্রবাহ মাপার যন্ত্রের নাম কী?", options: ["ভোল্টমিটার", "অ্যামিটার", "গ্যালভানোমিটার", "ওহমমিটার"], answer: 1 },
+        { q: "৬৯. ভারতের দীর্ঘতম বাঁধ কোনটি?", options: ["ভাকরা নাঙ্গাল", "হীরাকুদ", "তেহরি", "নাগার্জুন সাগর"], answer: 1 },
+        { q: "৭০. কোন ভিটামিন রক্ত জমাট বাঁধতে সাহায্য করে?", options: ["ভিটামিন A", "ভিটামিন B", "ভিটামিন C", "ভিটামিন K"], answer: 3 },
+        { q: "৭১. জাতীয় বিজ্ঞান দিবস কবে পালিত হয়?", options: ["২৮ ফেব্রুয়ারি", "১৫ আগস্ট", "২ অক্টোবর", "১৪ নভেম্বর"], answer: 0 },
+        { q: "৭২. 'ব্রাহ্ম সমাজ' কে প্রতিষ্ঠা করেন?", options: ["দয়ানন্দ সরস্বতী", "রাজা রামমোহন রায়", "ঈশ্বরচন্দ্র বিদ্যাসাগর", "স্বামী বিবেকানন্দ"], answer: 1 },
+        { q: "৭৩. হড়প্পা সভ্যতা কোন নদীর তীরে অবস্থিত ছিল?", options: ["গঙ্গা", "সিন্ধু", "রাভী (ইরাবতী)", "শতদ্রু"], answer: 2 },
+        { q: "৭৪. সোডিয়ামের রাসায়নিক সংকেত কী?", options: ["S", "So", "Na", "Nd"], answer: 2 },
+        { q: "৭৫. কাজিরাঙ্গা জাতীয় উদ্যান কিসের জন্য বিখ্যাত?", options: ["বাঘ", "সিংহ", "একশৃঙ্গ গণ্ডার", "হাতি"], answer: 2 },
+        { q: "৭৬. ফতেহপুর সিক্রি কে নির্মাণ করেন?", options: ["বাবর", "হুমায়ুন", "আকবর", "শাহজাহান"], answer: 2 },
+        { q: "৭৭. 'রামকৃষ্ণ মিশন' কে প্রতিষ্ঠা করেন?", options: ["রামকৃষ্ণ পরমহংস", "স্বামী বিবেকানন্দ", "সারদা দেবী", "সিস্টার নিবেদিতা"], answer: 1 },
+        { q: "৭৮. সুন্দরবন কোন ব-দ্বীপের অংশ?", options: ["কৃষ্ণা-গোদাবরী", "গঙ্গা-ব্রহ্মপুত্র", "কাবেরী", "মহানদী"], answer: 1 },
+        { q: "৭৯. মহাকর্ষ সূত্র কে আবিষ্কার করেন?", options: ["গ্যালিলিও", "কোপার্নিকাস", "আইজ্যাক নিউটন", "কেপলার"], answer: 2 },
+        { q: "৮০. আলোর বেগ সবচেয়ে বেশি কোথায়?", options: ["জলে", "কাচে", "হাওয়ায়", "শূন্যস্থানে"], answer: 3 },
+        { q: "৮১. প্রথম বিশ্বযুদ্ধ কত সালে শুরু হয়?", options: ["১৯১৪", "১৯১৮", "১৯৩৯", "১৯৪৫"], answer: 0 },
+        { q: "৮২. টেলিফোন কে আবিষ্কার করেন?", options: ["টমাস এডিসন", "আলেকজান্ডার গ্রাহাম বেল", "মার্কনি", "জন লগি বেয়ার্ড"], answer: 1 },
+        { q: "৮৩. মানবদেহের ক্ষুদ্রতম হাড় কোনটি?", options: ["ফিমার", "স্টেপিস", "টিবিয়া", "রেডিয়াস"], answer: 1 },
+        { q: "৮৪. এশিয়ার আলো (Light of Asia) কাকে বলা হয়?", options: ["মহাবীর", "গৌতম বুদ্ধ", "অশোক", "আকবর"], answer: 1 },
+        { q: "৮৫. ভারতের প্রথম মহিলা প্রধানমন্ত্রী কে ছিলেন?", options: ["ইন্দিরা গান্ধী", "সরোজিনী নাইডু", "প্রতিভা পাটিল", "সুচেতা কৃপালিনী"], answer: 0 },
+        { q: "৮৬. জাতীয় ভোটার দিবস কবে পালিত হয়?", options: ["২৫ জানুয়ারি", "২৬ জানুয়ারি", "১৫ আগস্ট", "২ অক্টোবর"], answer: 0 },
+        { q: "৮৭. উদ্ভিদের পাতা সবুজ হওয়ার কারণ কী?", options: ["হিমোগ্লোবিন", "ক্যারোটিন", "ক্লোরোফিল", "জ্যান্থোফিল"], answer: 2 },
+        { q: "৮৮. 'স্বরাজ আমার জন্মগত অধিকার' – উক্তিটি কার?", options: ["বাল গঙ্গাধর তিলক", "বিপিন চন্দ্র পাল", "লালা লাজপত রায়", "অরবিন্দ ঘোষ"], answer: 0 },
+        { q: "৮৯. বিশ্বের সবচেয়ে বড় মহাসাগর কোনটি?", options: ["আটলান্টিক", "প্রশান্ত মহাসাগর", "ভারত মহাসাগর", "সুমেরু"], answer: 1 },
+        { q: "৯০. ভারতের সুপ্রিম কোর্টের প্রধান বিচারপতি কে নিয়োগ করেন?", options: ["প্রধানমন্ত্রী", "রাষ্ট্রপতি", "উপ-রাষ্ট্রপতি", "আইনমন্ত্রী"], answer: 1 },
+        { q: "৯১. প্রথম কোন ভারতীয় মহাকাশে যান?", options: ["রাকেশ শর্মা", "বিক্রম সারাভাই", "এপিজে আব্দুল কালাম", "সतीश ধাওয়ান"], answer: 0 },
+        { q: "৯২. রিংগিট (Ringgit) কোন দেশের মুদ্রা?", options: ["থাইল্যান্ড", "ইন্দোনেশিয়া", "মালয়েশিয়া", "সিঙ্গাপুর"], answer: 2 },
+        { q: "৯৩. ভারতের সবচেয়ে বেশি জনবহুল রাজ্য কোনটি?", options: ["মহারাষ্ট্র", "বিহার", "পশ্চিমবঙ্গ", "উত্তরপ্রদেশ"], answer: 3 },
+        { q: "৯৪. 'মাই এক্সপেরিমেন্টস উইথ ট্রুথ' কার আত্মজীবনী?", options: ["নেহরু", "গান্ধীজী", "নেতাজি", "আম্বেদকর"], answer: 1 },
+        { q: "৯৫. মানবদেহে কতটা রক্ত থাকে (প্রাপ্তবয়স্কদের)?", options: ["৩-৪ লিটার", "৪-৫ লিটার", "৫-৬ লিটার", "৭-৮ লিটার"], answer: 2 },
+        { q: "৯৬. ভারতের প্রমাণ সময় (IST) কোথা থেকে মাপা হয়?", options: ["দিল্লি", "কলকাতা", "মির্জাপুর (এলাহাবাদ)", "মুম্বাই"], answer: 2 },
+        { q: "৯৭. এক্স-রে কে আবিষ্কার করেন?", options: ["মাদাম কুরি", "উইলহেম রন্টজেন", "হেনরি বেকেরেল", "নীলস বোর"], answer: 1 },
+        { q: "৯৮. 'বন্দেমাতরম' গানটি কোন উপন্যাস থেকে নেওয়া হয়েছে?", options: ["গোরা", "আনন্দমঠ", "কপালকুণ্ডলা", "বিষবৃক্ষ"], answer: 1 },
+        { q: "৯৯. ভারতের বর্তমান সংবিধানে কয়টি মৌলিক কর্তব্যের কথা বলা হয়েছে?", options: ["৯টি", "১০টি", "১১টি", "১২টি"], answer: 2 },
+        { q: "১০০. ভিটামিন ডি এর প্রধান উৎস কী?", options: ["দুধ", "সবুজ শাকসবজি", "সূর্যের আলো", "ডিম"], answer: 2 }
+    ];
+
+    // Global Variables
+    let selectedQuestions = [];
+    let currentQuestionIndex = 0;
+    let currentSection = 0; 
+    let questionStatus = new Array(100).fill('not-visited'); 
+    let userAnswers = new Array(100).fill(null);
+    let isReviewMode = false;
+    let timeLeft = 90 * 60; 
+    let timerInterval;
+    let cheatWarnings = 0;
+    let examActive = false;
+
+    // --- 1. Login & Init ---
+    function processLogin() {
+        const name = document.getElementById('cand-name').value;
+        const dob = document.getElementById('cand-dob').value;
+        if(!name || !dob) { alert("Please enter both Name and DOB to proceed."); return; }
+        
+        document.getElementById('display-name').innerText = name;
+        document.getElementById('prof-name').innerText = name;
+        document.getElementById('prof-dob').innerText = dob;
+        
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('instruction-screen').style.display = 'flex';
+        
+        selectedQuestions = questionPool.slice(0, 100);
+    }
+
+    function toggleStartBtn() {
+        const btn = document.getElementById('btn-begin');
+        if(document.getElementById('read-inst').checked) {
+            btn.disabled = false; btn.style.opacity = "1"; btn.style.cursor = "pointer";
+        } else {
+            btn.disabled = true; btn.style.opacity = "0.5"; btn.style.cursor = "not-allowed";
+        }
+    }
+
+    function startExam() {
+        document.getElementById('instruction-screen').style.display = 'none';
+        document.getElementById('main-exam-layout').style.display = 'flex';
+        
+        examActive = true;
+        buildPalette();
+        updateLegend();
+        loadQuestion(0);
+        startTimer();
+        
+        document.addEventListener('visibilitychange', antiCheatAlert);
+    }
+
+    // --- Anti Cheat Tab Switch ---
+    function antiCheatAlert() {
+        if(document.hidden && examActive && !isReviewMode) {
+            cheatWarnings++;
+            if(cheatWarnings >= 3) {
+                alert("FINAL WARNING! You have violated the rules 3 times. Exam is auto-submitting.");
+                submitTest();
+            } else {
+                alert(`WARNING ${cheatWarnings}/3: Do not switch tabs or minimize window during the exam!`);
+            }
+        }
+    }
+
+    // --- Sections & Palette ---
+    function changeSection(secId) {
+        currentSection = secId;
+        const tabs = document.getElementById('section-tabs').children;
+        for(let i=0; i<tabs.length; i++) tabs[i].className = "";
+        tabs[secId].className = "active";
+        
+        const secTitles = ["General Science", "Mathematics", "Reasoning", "General Awareness"];
+        document.getElementById('palette-sec-title').innerText = "Section: " + secTitles[secId];
+        
+        buildPalette();
+        jumpToQuestion(secId * 25);
+    }
+
+    function buildPalette() {
+        let paletteHtml = "";
+        let start = currentSection * 25;
+        let end = start + 25;
+        for(let i = start; i < end; i++) {
+            paletteHtml += `<button class="palette-btn status-${questionStatus[i]}" id="pal-${i}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+        }
+        document.getElementById("palette-grid").innerHTML = paletteHtml;
+    }
+
+    function updateLegend() {
+        let counts = { 'answered': 0, 'not-answered': 0, 'not-visited': 0, 'review': 0 };
+        questionStatus.forEach(status => counts[status]++);
+        document.getElementById('cnt-ans').innerText = counts['answered'];
+        document.getElementById('cnt-not-ans').innerText = counts['not-answered'];
+        document.getElementById('cnt-not-vis').innerText = counts['not-visited'];
+        document.getElementById('cnt-rev').innerText = counts['review'];
+    }
+
+    function triggerAnimation() {
+        const animWrapper = document.getElementById("animation-wrapper");
+        animWrapper.classList.remove("animate-content");
+        void animWrapper.offsetWidth; 
+        animWrapper.classList.add("animate-content");
+    }
+
+    // --- Real-time Dynamic Language Translate ---
+    function changeLanguage() {
+        loadQuestion(currentQuestionIndex);
+    }
+
+    // --- Core Test Logic (Async Translation) ---
+    async function loadQuestion(index) {
+        currentQuestionIndex = index;
+        
+        let expectedSec = Math.floor(index / 25);
+        if(expectedSec !== currentSection) {
+            currentSection = expectedSec;
+            const tabs = document.getElementById('section-tabs').children;
+            for(let i=0; i<tabs.length; i++) tabs[i].className = "";
+            tabs[currentSection].className = "active";
+            const secTitles = ["General Science", "Mathematics", "Reasoning", "General Awareness"];
+            document.getElementById('palette-sec-title').innerText = "Section: " + secTitles[currentSection];
+            buildPalette(); 
+        }
+
+        triggerAnimation();
+        if(!isReviewMode && questionStatus[index] === 'not-visited') {
+            questionStatus[index] = 'not-answered';
+            document.getElementById(`pal-${index}`).className = `palette-btn status-not-answered`;
+            updateLegend();
+        }
+
+        let q = selectedQuestions[index];
+        let lang = document.getElementById('lang-select').value;
+        
+        document.getElementById("q-no").innerText = index + 1;
+        document.getElementById("question-text").innerHTML = `<span style="color:#7f8c8d; font-size:16px;">Translating content... Please wait <i class="fa fa-spinner fa-spin"></i></span>`;
+        document.getElementById("options-area").innerHTML = "";
+
+        let translatedQuestion = await translateText(q.q, lang);
+        let translatedOptions = await Promise.all(q.options.map(opt => translateText(opt, lang)));
+
+        if (currentQuestionIndex !== index) return;
+
+        document.getElementById("question-text").innerText = translatedQuestion;
+
+        let optionsHtml = "";
+        translatedOptions.forEach((opt, i) => {
+            let isChecked = userAnswers[index] === i ? "checked" : "";
+            let checkedStyleClass = isChecked ? "checked-style" : "";
+            let disabled = isReviewMode ? "disabled" : "";
+            
+            let reviewClass = "";
+            if(isReviewMode) {
+                if(i === q.answer) reviewClass = "correct-opt";
+                else if (isChecked && i !== q.answer) reviewClass = "wrong-opt";
+            }
+            optionsHtml += `
+                <li><label class="custom-radio ${checkedStyleClass} ${reviewClass}" id="lbl-${i}">
+                        <input type="radio" name="option" value="${i}" ${isChecked} ${disabled} onchange="recordTempAns(${i})">
+                        <span class="checkmark"></span> <span style="margin-top: 2px;">${opt}</span>
+                    </label></li>`;
+        });
+        document.getElementById("options-area").innerHTML = optionsHtml;
+    }
+
+    function recordTempAns(optIndex) {
+        userAnswers[currentQuestionIndex] = optIndex;
+        document.querySelectorAll('.custom-radio').forEach(lbl => lbl.classList.remove('checked-style'));
+        document.getElementById(`lbl-${optIndex}`).classList.add('checked-style');
+    }
+
+    function updateStatus(statusStr) {
+        questionStatus[currentQuestionIndex] = statusStr;
+        document.getElementById(`pal-${currentQuestionIndex}`).className = `palette-btn status-${statusStr}`;
+        updateLegend();
+        if(currentQuestionIndex < 99) loadQuestion(currentQuestionIndex + 1);
+    }
+    
+    function saveAndNext() {
+        updateStatus(userAnswers[currentQuestionIndex] !== null ? 'answered' : 'not-answered');
+    }
+    function markForReview() { updateStatus('review'); }
+    function clearResponse() {
+        userAnswers[currentQuestionIndex] = null;
+        questionStatus[currentQuestionIndex] = 'not-answered';
+        document.getElementById(`pal-${currentQuestionIndex}`).className = `palette-btn status-not-answered`;
+        updateLegend();
+        loadQuestion(currentQuestionIndex);
+    }
+    function jumpToQuestion(index) { loadQuestion(index); }
+
+    // --- Timer & Submit ---
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            if (timeLeft <= 0) { clearInterval(timerInterval); submitTest(); } 
+            else {
+                timeLeft--;
+                let m = Math.floor(timeLeft / 60);
+                let s = timeLeft % 60;
+                document.getElementById("timer").innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+            }
+        }, 1000);
+    }
+
+    function confirmSubmit() { if(confirm("Submit Test? No changes allowed after this.")) submitTest(); }
+
+    function submitTest() {
+        examActive = false;
+        clearInterval(timerInterval);
+        
+        let correct = 0, incorrect = 0, unattempted = 0;
+        selectedQuestions.forEach((q, i) => {
+            if(userAnswers[i] === null) unattempted++;
+            else if(userAnswers[i] === q.answer) correct++;
+            else incorrect++;
+        });
+        
+        let finalScore = correct - (incorrect * 0.33);
+
+        document.getElementById("main-exam-layout").style.display = "none";
+        document.getElementById("result-screen").style.display = "flex";
+        
+        document.getElementById("res-correct").innerText = correct;
+        document.getElementById("res-incorrect").innerText = incorrect;
+        document.getElementById("res-unattempted").innerText = unattempted;
+        document.getElementById("res-score").innerText = finalScore.toFixed(2);
+        
+        let p1 = (correct/100)*100;
+        let p2 = p1 + ((incorrect/100)*100);
+        setTimeout(()=>{
+            document.getElementById('result-pie').style.background = `conic-gradient(#2ecc71 0% ${p1}%, #e74c3c ${p1}% ${p2}%, #bdc3c7 ${p2}% 100%)`;
+        }, 100);
+    }
+
+    function startReviewMode() {
+        isReviewMode = true;
+        document.getElementById("result-screen").style.display = "none";
+        document.getElementById("main-exam-layout").style.display = "flex";
+        
+        document.getElementById("test-actions").style.visibility = "hidden";
+        document.querySelector(".timer-text").style.display = "none";
+        document.getElementById("submit-section").style.display = "none";
+        loadQuestion(0);
+    }
+
+    // --- Extra Features (Modals & Calculator) ---
+    function showProfile() { document.getElementById('profile-modal').style.display = 'flex'; }
+    
+    // Calculator Logic
+    let calcVal = "";
+    function toggleCalculator() {
+        let c = document.getElementById('calculator');
+        c.style.display = (c.style.display === 'block') ? 'none' : 'block';
+    }
+    function calcPress(key) {
+        let d = document.getElementById('calc-display');
+        if(key === 'C') calcVal = "";
+        else if(key === 'DEL') calcVal = calcVal.slice(0, -1);
+        else if(key === '=') {
+            try { calcVal = eval(calcVal).toString(); } catch(e) { calcVal = "Error"; }
+        } else {
+            if(calcVal === "Error") calcVal = "";
+            calcVal += key;
+        }
+        d.value = calcVal;
+    }
+    
+    // Make Calculator Draggable
+    dragElement(document.getElementById("calculator"));
+    function dragElement(elmnt) {
+      var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+      document.getElementById("calc-header").onmousedown = dragMouseDown;
+      document.getElementById("calc-header").ontouchstart = dragTouchStart;
+      
+      function dragMouseDown(e) {
+        e = e || window.event; e.preventDefault();
+        pos3 = e.clientX; pos4 = e.clientY;
+        document.onmouseup = closeDragElement; document.onmousemove = elementDrag;
+      }
+      function elementDrag(e) {
+        e = e || window.event; e.preventDefault();
+        pos1 = pos3 - e.clientX; pos2 = pos4 - e.clientY;
+        pos3 = e.clientX; pos4 = e.clientY;
+        elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+        elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+      }
+      
+      function dragTouchStart(e) {
+          pos3 = e.touches[0].clientX; pos4 = e.touches[0].clientY;
+          document.ontouchend = closeDragElement; document.ontouchmove = elementTouchDrag;
+      }
+      function elementTouchDrag(e) {
+          pos1 = pos3 - e.touches[0].clientX; pos2 = pos4 - e.touches[0].clientY;
+          pos3 = e.touches[0].clientX; pos4 = e.touches[0].clientY;
+          elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+          elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+      }
+      
+      function closeDragElement() { 
+          document.onmouseup = null; document.onmousemove = null;
+          document.ontouchend = null; document.ontouchmove = null;
+      }
+    }
+</script>
+
+</body>
+</html>
